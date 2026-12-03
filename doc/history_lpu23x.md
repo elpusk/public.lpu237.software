@@ -1,5 +1,19 @@
 # lpu23x windows software history
 
+## 2026.12.03 - lpu230_1_8_76.msi, lpu230_x64_1_8_76.msi, lpu230_msr_only_1_8_76.msi
+
+OPOS MSR SO 는 tg_lpu237_dll.dll 의 LPU237_get_list() 가 반환하는 lpu237 장비의 path 중, 첫 번째 장비를 무조건 사용하도록 되어 있고, OPOS keylock SO 는 tg_lpu237_ibutton.dll 의 LPU237Lock_get_list() 가 반환하는 lpu237 장비의 path 중, 첫 번째 장비를 무조건 사용하도록 되어 있는데, 이 x_get_list() 는 연결된 모든 lpu237 장비의 path 를 모두 반환하도록 되어 있다. 
+
+따라서 MSR 기능만 제공하는 c-type 과 iButton 기능만 제공하는 f-type 을 동시에 연결하고, 각 장비를 OPOS 로 interface 하려면 한다면, c-type 의 MSR 기능과 f-type 의 iButton 기능을 사용자 application 이 설정할 방법이 없다. 이 문제를 해결하기 위해 아래와 같이 업데이트 한다.
+
+- tg_lpu237_dll.dll : LPU237_get_list() 가 MSR 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정. v5.1 -> v5.2
+- tg_lpu237_ibutton.dll :  LPU237Lock_get_list() 가 iButton 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정. v5.1 -> v5.2
+- tg_lpu237_fw.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업. v5.1 -> v5.2
+- tg_lpu237_tools.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업. v5.1 -> v5.2
+- 위 tg_lpu237_x.dll 버전업을 지원하기 위해 ng_DevManager.exe 를 v1.8 -> v1.9
+- 위 tg_lpu237_x.dll 버전업을 지원하기 위해 ng_DDL_lpu237.dll 를 v1.1 -> v1.2
+
+
 ## 2026.11.18 - lpu230_msr_only_1_8_75.msi
 
 - lp23x OPOS Service Object Physical & Logical Devie Name 변경 지원을 위한 새로운 lpu230_opos.exe v1.1 프로그램 추가. : MSR only installer 의 경우 keylock SO 가 설치되지 않아, lpu230_opos.exe v1.0 을 실행 시키면, 오류 나는 문제 해결를 위해, MSR 또는 keylock SO 중 하나만 설치되어 있어도, 정상 실행 가능하도록 v1.1 로 수정. lpu230_opos.exe 가 설치되는 다른 기배포 installer 의 경우, keylock SO 도 설치되므로, 다른 기배포 installer 의 lpu230_opos.exe 은 그대로 v1.0 유지. 다음 업데이트에 v1.1 포함 예약만.
@@ -28,6 +42,7 @@
 - 설치파일을 마우스로 우클릭하여 "repair로 실행시 오류 수정
 
 ## 2026.09.23 - lpu230_1_8_74.msi, lpu230_x64_1_8_74.msi, lpu230_msr_only_1_8_74.msi, lpu237_mapper_only_1_50_0.msi, lpu237_mapper_only_x64_1_50_0.msi
+
  - lpu238 elara 지원을 위해 mapper 및 tg_lpu237_x.dll 업데이트.
  - mapper(lpu230.exe) lpu238 elara 지원을 위해 v1.49.0.4 -> v1.50.0.4
  - lpu238 elara 지원을 위해 tg_lpu237_dll.dll v5.0 -> v5.1.

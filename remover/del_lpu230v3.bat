@@ -10,10 +10,10 @@ if %errorLevel% neq 0 (
     exit /b
 )
 
-:: full x86 & x64 - 1.8.55 ~ 1.8.75
-:: msr only - 1.8.64 ~ 1.8.75
+:: full x86 & x64 - 1.8.55 ~ 1.8.76
+:: msr only - 1.8.64 ~ 1.8.76
 :: mapper only x86 & x64 - 1.44.0 ~ 1.50.1
-echo lpu23x Software package Remover V3.1
+echo lpu23x Software package Remover V3.2
 
 set "ARCH=%PROCESSOR_ARCHITECTURE%"
 echo initial ARCH: %ARCH%
@@ -126,6 +126,8 @@ call :SUB_REMOVE_PRODUCTCODE_KEY "v1.8.72" "{8AB3EE9C-6D74-4852-9C1F-1747455E322
 call :SUB_REMOVE_PRODUCTCODE_KEY "v1.8.73" "{DE77A9C8-83BB-4ABC-8521-9D77245A5A24}"
 call :SUB_REMOVE_PRODUCTCODE_KEY "v1.8.74" "{0989C2BC-38DC-4FC4-A519-7090605B1755}"
 call :SUB_REMOVE_PRODUCTCODE_KEY "v1.8.75" "{0A324057-AAB4-4F5C-9468-55AB417E1D90}"
+call :SUB_REMOVE_PRODUCTCODE_KEY "v1.8.76" "{7A2CB8C8-E54C-40DC-8DBB-0633FF5AED23}"
+
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 :: msr only - 1.8.64 ~ 1.8.66

@@ -9,63 +9,41 @@ installer package of lpu23x' software.
 
 # 수동 삭제
 <span style="color:red">
-installer package 설치, 제거 중 오류고 제거가 불가능 할 경우에 만, 아래 배치 파일을 사용하세요.
+installer package 설치, 제거 중 오류로 제거가 불가능 할 경우에 만, 아래 배치 파일을 사용하세요.
 </span>
 
 ## installer 강제 삭제(이 repo 에 push 된 모든 installer)
 
-- 2026.11.25 추가
-- windows10 x64 에서 test 함
-- lpu230_1_8_55.msi ~ lpu230_1_8_75.msi 까지 test 함
-- lpu230_x64_1_8_55.msi ~ lpu230_x64_1_8_75.msi 까지 test 함
-- lpu230_msr_only_1_8_64.msi ~ lpu230_msr_only_1_8_75.msi 까지 test 함
-- lpu237_mapper_only_1_44_0.msi ~ lpu237_mapper_only_1_50_1.msi  까지 test 함
-- lpu237_mapper_only_x64_1_44_0.msi ~ lpu237_mapper_only_x64_1_50_1.msi  까지 test 함
 - 배치 파일 [del_lpu230v3.bat](./remover/del_lpu230v3.bat)
 - 자세한 설명은 [여기](https://github.com/elpusk/public.lpu237.software/wiki/remver%E2%80%9032bit%E2%80%90installer)
 
 # information
 
-* date - 2026.11.17~18
+* date - 2026.12.03
 * description
-  * 정식 release(2026.11.17)
-    - [full 32 bits](./full/x86/lpu230_1_8_75.msi) 를  버전 1.8.75로 업데이트.
-      - lp23x OPOS Service Object Physical & Logical Devie Name 변경 지원을 위한 새로운 lpu230_opos.exe 프로그램 추가를 위한 업데이트.
-      - Physical & Logical Devie Name 변경 지원을 위한 lpu230 MSR SO(OposLpu230.dll) 업데이트.
-      - Physical & Logical Devie Name 변경 지원을 위한 lpu230 keylock SO(OposLpu230Lock.dll) 업데이트.
-      - `msiexec /i lpu230_1_8_75.msi /qn /norestart` 사용자 개입 없는 설치 지원을 위한 업데이트.
-      - `msiexec /x lpu230_1_8_75.msi /qn /norestart` 사용자 개입 없는 제거 지원을 위한 업데이트.
-      - 설치파일을 마우스로 우클릭하여 "repair로 실행시 오류 수정을 위한 업데이트.
+  - [full 32 bits](./full/x86/lpu230_1_8_76.msi) 를  버전 1.8.76로 업데이트.
+    - tg_lpu237_dll.dll : LPU237_get_list() 가 MSR 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정.
+    - tg_lpu237_ibutton.dll :  LPU237Lock_get_list() 가 iButton 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정.
+    - tg_lpu237_fw.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업.
+    - tg_lpu237_tools.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업.
 
-    - [full 64 bits](./full/x64/lpu230_x64_1_8_75.msi) 를  버전 1.8.75로 업데이트.
-      - `msiexec /i lpu230_x64_1_8_75.msi /qn /norestart` 사용자 개입 없는 설치 지원을 위한 업데이트.
-      - `msiexec /x lpu230_x64_1_8_75.msi /qn /norestart` 사용자 개입 없는 제거 지원을 위한 업데이트.
-      - 설치파일을 마우스로 우클릭하여 "repair로 실행시 오류 수정을 위한 업데이트.
-      - mapper 프로그램 변경 없이 설치 script 변경.
+  - [full 64 bits](./full/x64/lpu230_x64_1_8_76.msi) 를  버전 1.8.76로 업데이트.
+    - tg_lpu237_dll.dll : LPU237_get_list() 가 MSR 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정.
+    - tg_lpu237_ibutton.dll :  LPU237Lock_get_list() 가 iButton 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정.
+    - tg_lpu237_fw.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업.
+    - tg_lpu237_tools.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업.
 
-    - [mapper only 32 bits](./mapper_only/x86/lpu237_mapper_only_1_50_1.msi) 를  버전 1.50.1로 업데이트.
-      - `msiexec /i lpu237_mapper_only_1_50_1.msi /qn /norestart` 사용자 개입 없는 설치 지원을 위한 업데이트.
-      - `msiexec /x lpu237_mapper_only_1_50_1.msi /qn /norestart` 사용자 개입 없는 제거 지원을 위한 업데이트.
-      - 설치파일을 마우스로 우클릭하여 "repair로 실행시 오류 수정을 위한 업데이트.
-      - mapper 프로그램 변경 없이 설치 script 변경.
+  - [msr only 32 bits](./msr_only/x86/lpu230_msr_only_1_8_76.msi) 를  버전 1.8.76로 업데이트.
+    - tg_lpu237_dll.dll : LPU237_get_list() 가 MSR 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정.
+    - tg_lpu237_ibutton.dll :  LPU237Lock_get_list() 가 iButton 읽기 기능을 지원하는 lpu237 장비의 path 만 반환하도록 수정.
+    - tg_lpu237_fw.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업.
+    - tg_lpu237_tools.dll : tg_lpu237_x.dll 이 사용하는 공용 라이브러리 업데이트로 재빌드 버전업.
 
-    - [mapper only 64 bits](./mapper_only/x64/lpu237_mapper_only_x64_1_50_1.msi) 를  버전 1.50.1로 업데이트.
-      - `msiexec /i lpu237_mapper_only_x64_1_50_1.msi /qn /norestart` 사용자 개입 없는 설치 지원을 위한 업데이트.
-      - `msiexec /x lpu237_mapper_only_x64_1_50_1.msi /qn /norestart` 사용자 개입 없는 제거 지원을 위한 업데이트.
-      - 설치파일을 마우스로 우클릭하여 "repair로 실행시 오류 수정을 위한 업데이트.
-      - mapper 프로그램 변경 없이 설치 script 변경.
-
-  * 정식 release(2026.11.18)
-    - [msr only 32 bits](./msr_only/x86/lpu230_msr_only_1_8_75.msi) 를 버전 1.8.75로 업데이트.
-      - lp23x OPOS Service Object Physical & Logical Devie Name 변경 지원을 위한 새로운 lpu230_opos.exe 프로그램 추가를 위한 업데이트.
-      - Physical & Logical Devie Name 변경 지원을 위한 lpu230 MSR SO(OposLpu230.dll) 업데이트.
-      - `msiexec /i lpu230_msr_only_1_8_75.msi /qn /norestart` 사용자 개입 없는 설치 지원을 위한 업데이트.
-      - `msiexec /x lpu230_msr_only_1_8_75.msi /qn /norestart` 사용자 개입 없는 제거 지원을 위한 업데이트.
-      - 설치파일을 마우스로 우클릭하여 "repair로 실행시 오류 수정을 위한 업데이트.  
-      - lpu230_opos.exe 를 v1.0 에서 1.1 로 업데이트. lpu230_msr_only_1_8_75.msi 을 설치하면, keylock Service Object 가 설치되지 않아서, lpu230_opos.exe v1.0 실행시 오류나는 것 수정. 
+  - [mapper only 32 bits](./mapper_only/x86/lpu237_mapper_only_1_50_1.msi) 변경 사항 없음.
+  - [mapper only 64 bits](./mapper_only/x64/lpu237_mapper_only_x64_1_50_1.msi) 변경 사항 없음.
 
 * version - 각 버전은 같이 설치 불가. 다른 버전 설치시, 기존 버전 제거 후 , 설치. 같은 버전 끼리만 업데이트.(ex 현재 "full 32 bits" 설치되어 있는데 "full 64 bits" 설치하려면, 기존 것 제거 후, 설치.)
-  * [full 32 bits](./full/x86/lpu230_1_8_75.msi) 버전 1.8.75, [SBOM-cyclonedx](./full/x86/lp230-wix-sbom-cyclonedx.json), [SBOM-spdx](./full/x86/lp230-wix-sbom-spdx.json)
+  * [full 32 bits](./full/x86/lpu230_1_8_76.msi) 버전 1.8.76, [SBOM-cyclonedx](./full/x86/lp230-wix-sbom-cyclonedx.json), [SBOM-spdx](./full/x86/lp230-wix-sbom-spdx.json)
     - 지원되는 기능
       - mapper를 통한 설정.
       - MSR & i-button [OPOS](http://monroecs.com/index.htm) service object(이하 SO).
@@ -80,16 +58,16 @@ installer package 설치, 제거 중 오류고 제거가 불가능 할 경우에
       - lpu230 keylock SO v1.14.3(OposLpu230Lock.dll)
       - Mapper v1.50.0.4
       - Javapos SO v1.11
-      - lpu237 api v5.1(tg_lpu237_dll.dll)
-      - lpu237 i-button api v5.1(tg_lpu237_ibutton.dll)
-      - lpu237 firmware api v5.1(tg_lpu237_fw.dll)
-      - lpu237 tools api v5.1(tg_lpu237_tools.dll)
-      - manager v1.8( ng_DevManager.exe )
+      - lpu237 api v5.1(tg_lpu237_dll.dll) : updated
+      - lpu237 i-button api v5.2(tg_lpu237_ibutton.dll) : updated
+      - lpu237 firmware api v5.(tg_lpu237_fw.dll) : updated
+      - lpu237 tools api v5.2(tg_lpu237_tools.dll) : updated
+      - manager v1.9( ng_DevManager.exe ) : updated
       - controller v1.2.0.1( ng_ManagerCtl.exe )
       - service v1.1.0.1(ng_SSS.exe )
-      - DDL v1.1 ( ng_DDL_lpu237.dll )
+      - DDL v1.2 ( ng_DDL_lpu237.dll ) : updated
       - lpu23x opos Physical & Logical Devie Name 변경 v1.0(lpu230_opos.exe)
-  * [full 64 bits](./full/x64/lpu230_x64_1_8_75.msi) 버전 1.8.75, [SBOM-cyclonedx](./full/x64/lp230-x64-wix-sbom-cyclonedx.json), [SBOM-spdx](./full/x64/lp230-x64-wix-sbom-spdx.json)
+  * [full 64 bits](./full/x64/lpu230_x64_1_8_76.msi) 버전 1.8.76, [SBOM-cyclonedx](./full/x64/lp230-x64-wix-sbom-cyclonedx.json), [SBOM-spdx](./full/x64/lp230-x64-wix-sbom-spdx.json)
     - 지원되는 기능
       - mapper를 통한 설정.
       - native MSR application 지원을 위한 64bits win32 dll.
@@ -99,14 +77,14 @@ installer package 설치, 제거 중 오류고 제거가 불가능 할 경우에
       - Windows service process( session 0, system account)에서 MSR, i-button 또는 firmware application 지원을 위한 dll 사용 <span style="color:red">불가능</span>.
     - 포함된 components
       - Mapper v1.50.0.4
-      - lpu237 api v5.1(tg_lpu237_dll.dll)
-      - lpu237 i-button api v5.1(tg_lpu237_ibutton.dll)
-      - lpu237 firmware api v5.1(tg_lpu237_fw.dll)
-      - lpu237 tools api v5.1(tg_lpu237_tools.dll)
-      - manager v1.8( ng_DevManager.exe )
+      - lpu237 api v5.2(tg_lpu237_dll.dll) : updated
+      - lpu237 i-button api v5.2(tg_lpu237_ibutton.dll) : updated
+      - lpu237 firmware api v5.2(tg_lpu237_fw.dll) : updated
+      - lpu237 tools api v5.2(tg_lpu237_tools.dll) : updated
+      - manager v1.9( ng_DevManager.exe ) : updated
       - controller v1.2.0.1( ng_ManagerCtl.exe )
       - service v1.1.0.1(ng_SSS.exe )
-      - DDL v1.1 ( ng_DDL_lpu237.dll )
+      - DDL v1.2 ( ng_DDL_lpu237.dll ) : updated
   * [mapper only 32 bits](./mapper_only/x86/lpu237_mapper_only_1_50_1.msi) 버전 1.50.1, [SBOM-cyclonedx](./mapper_only/x86/lpu237-mapper-only-wix-sbom-cyclonedx.json),  [SBOM-spdx](./mapper_only/x86/lpu237-mapper-only-wix-sbom-spdx.json)
     - 지원되는 기능
       - mapper를 통한 설정.
@@ -117,7 +95,7 @@ installer package 설치, 제거 중 오류고 제거가 불가능 할 경우에
       - mapper를 통한 설정.
     - 포함된 component
       - Mapper v1.50.0.4
-  * [msr only 32 bits](./msr_only/x86/lpu230_msr_only_1_8_75.msi) 버전 1.8.75,  [SBOM-cyclonedx](./msr_only/x86/lp230-msr-only-wix-sbom-cyclonedx.json),  [SBOM-spdx](./msr_only/x86/lp230-msr-only-wix-sbom-spdx.json)
+  * [msr only 32 bits](./msr_only/x86/lpu230_msr_only_1_8_76.msi) 버전 1.8.76,  [SBOM-cyclonedx](./msr_only/x86/lp230-msr-only-wix-sbom-cyclonedx.json),  [SBOM-spdx](./msr_only/x86/lp230-msr-only-wix-sbom-spdx.json)
     - 주의 : <span style="color:red">MSR SO 는 독립적으로 장비에 접근하기 때문에, 프로그래밍 설계방식에 따라 tg_lpu237_tools.dll 사용시 동기화 문제 발생 소지가 있음.</span>.
     - 지원되는 기능
       - mapper를 통한 설정.
@@ -132,14 +110,14 @@ installer package 설치, 제거 중 오류고 제거가 불가능 할 경우에
       - lpu230 SO v1.8.24
       - Mapper v1.50.0.4
       - Javapos SO v1.11
-      - lpu237 api v5.1(tg_lpu237_dll.dll)
-      - lpu237 i-button api v5.1(tg_lpu237_ibutton.dll)
-      - lpu237 firmware api v5.1(tg_lpu237_fw.dll)
-      - lpu237 tools api v5.1(tg_lpu237_tools.dll)
-      - manager v1.8( ng_DevManager.exe )
+      - lpu237 api v5.2(tg_lpu237_dll.dll) : updated
+      - lpu237 i-button api v5.2(tg_lpu237_ibutton.dll) : updated
+      - lpu237 firmware api v5.2(tg_lpu237_fw.dll) : updated
+      - lpu237 tools api v5.2(tg_lpu237_tools.dll) : updated
+      - manager v1.9( ng_DevManager.exe ) : updated
       - controller v1.2.0.1( ng_ManagerCtl.exe )
       - service v1.1.0.1(ng_SSS.exe )
-      - DDL v1.1 ( ng_DDL_lpu237.dll )
+      - DDL v1.2 ( ng_DDL_lpu237.dll ) : updated
       - lpu23x opos Physical & Logical Devie Name 변경 v1.1(lpu230_opos.exe)
 
   * lpu230_update : 고객 특별 요청으로 2019.12.11 부터 배포. Mapper 설치 없이, rom 파일로, lpu237 firmware 를 업데이트하는 프로그램.
